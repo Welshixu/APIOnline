@@ -2,14 +2,13 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# Base de datos en memoria (diccionario)
 alumnos = {
     "juan": 7,
     "ana": 9,
     "carlos": 6
 }
 
-# Obtener nota
+# Obtener nota individual
 @app.route("/nota/<nombre>", methods=["GET"])
 def obtener_nota(nombre):
     nombre = nombre.lower()
@@ -36,6 +35,12 @@ def asignar_nota():
         "alumno": nombre,
         "nota": nota
     })
+
+
+# NUEVO ENDPOINT
+@app.route("/alumnos", methods=["GET"])
+def obtener_todos():
+    return jsonify(alumnos)
 
 
 if __name__ == "__main__":
